@@ -51,13 +51,38 @@ create table departments(
   updated_at timestamp default current_timestamp on update current_timestamp
 )
 
+insert into departments (department_name, location)
+values
+('IT','Building A'),
+('HR', 'Building B'),
+('Sales', 'Building C')
+
+select * from departments
+   
+   
 
 
-/* suppose once we have created a table and 2nd time if we want to add the new column or something else then we can use =====>> alter table table_name add actionToBeAdded */
+
+/* suppose once we have created a table and 2nd time if we want to add the new column or something else then we can use =====>> alter table table_name add column column_name datatype */
 
 
 alter table employees add column description varchar(100)
 
+/* alter table command with contraints*/
+
+
+  alter table employees add column emergency_contact varchar(100) not null check (emergency_contact regexp '^[A-Za-z ]+: [0-9+-]+$')   -- this is will give error as we have not provided any default value for not null and in check regexp doesn't found so that is also null so null doesn't match with no of regexp..............so mysql refuses to add changes
+
+  
+
+
+
+
+  alter table employees
+  rename column description to decript  --this is used to rename the column
+
+  alter table employees 
+  drop decript
 
 /*
 
@@ -86,6 +111,16 @@ enum() ======>>>>> set of possible values like true or false or something very l
 
 timestamp default current_timestamp =======>>>>> Whenever you insert a record without specifying created_at, MySQL fills it automatically with the exact timestamp (date + time) at that moment. (format : YYYY-MM-DD HH:MM:SS)
 */
+
+
+
+
+
+
+
+
+
+
 
 
 
